@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e9aa7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%231d6fd8'/%3E%3Cpath d='M20 12h8v8h8v8h-8v8h-8v-8h-8v-8h8z' fill='white'/%3E%3C/svg%3E">
+<title>MediBridge – Patient Instruction Understanding System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== Header: logo + tagline + simple navigation ===== -->
+<header class="top">
+  <div class="brand" id="brand" role="button" tabindex="0" aria-label="MediBridge home">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#0e9aa7"/><stop offset="1" stop-color="#1d6fd8"/>
+      </linearGradient></defs>
+      <circle cx="24" cy="24" r="22" fill="url(#g)"/>
+      <path d="M20 12h8v8h8v8h-8v8h-8v-8h-8v-8h8z" fill="#fff"/>
+    </svg>
+    <div>
+      <h1>MediBridge</h1>
+      <p>Understand Your Doctor. In Your Language.</p>
+    </div>
+  </div>
+  <nav id="nav" hidden>
+    <button class="ghost" id="navLang" type="button">🌐 <span id="curLang"></span></button>
+    <button class="ghost" id="navMode" type="button">⇄ Mode</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ===== Screen 1: language selection ===== -->
+  <section id="sLang" class="screen">
+    <h2>Choose your language<br><small>భాషను ఎంచుకోండి · भाषा चुनें · மொழியைத் தேர்ந்தெடுக்கவும் · ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</small></h2>
+    <div id="langGrid" class="langGrid"></div>
+    <p class="note">Demo prototype · sample instructions · no real patient information</p>
+    <div class="how">
+      <div><span>🧑‍⚕️</span><b>1. Staff selects</b><small>an approved instruction</small></div>
+      <div><span>🌐</span><b>2. Patient sees &amp; hears</b><small>it in their own language</small></div>
+      <div><span>✅</span><b>3. Quick check</b><small>to confirm understanding</small></div>
+    </div>
+  </section>
+
+  <!-- ===== Screen 2: choose mode ===== -->
+  <section id="sMode" class="screen" hidden>
+    <h2>Select mode</h2>
+    <div class="modes">
+      <button class="modeBtn" id="goStaff" type="button">
+        <span class="mi">🧑‍⚕️</span><b>Hospital Staff Mode</b>
+        <small>Choose an approved instruction for the patient</small>
+      </button>
+      <button class="modeBtn alt" id="goPatient" type="button">
+        <span class="mi">🧑</span><b>Patient Mode</b>
+        <small>See and hear the instruction in your language</small>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== Screen 3: Hospital Staff Mode ===== -->
+  <section id="sStaff" class="screen" hidden>
+    <h2>🧑‍⚕️ Hospital Staff Mode</h2>
+    <p class="note" style="margin:-10px 0 14px">Sample demo instructions · no real patient information</p>
+    <div class="two">
+      <div class="panel">
+        <h3><span class="n">1</span>Select instructions <small class="hint">(tap to add)</small></h3>
+        <div id="list" class="list"></div>
+      </div>
+      <div class="panel">
+        <h3><span class="n">2</span>Patient's language</h3>
+        <div id="chips" class="chips"></div>
+        <div id="selWrap" hidden>
+          <h3><span class="n">3</span>Selected · tag the medicine <small class="hint">(optional)</small></h3>
+          <div id="selList"></div>
+        </div>
+        <h3><span class="n">4</span>Check card and show</h3>
+        <div id="printCard" class="card"></div>
+        <div class="stickyShow">
+          <button class="btn primary" id="showBtn" type="button" disabled>▶ Show to Patient</button>
+        </div>
+        <div class="actions">
+          <button class="btn" id="printBtn" type="button" disabled>🖨 Print Instruction Card</button>
+          <button class="btn" id="clearBtn" type="button">✖ Clear all</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Screen 4: Patient Mode ===== -->
+  <section id="sPatient" class="screen" hidden>
+    <button class="back" id="pBack" type="button">⬅ Staff</button>
+    <div id="pEmpty" class="empty" hidden></div>
+    <div id="pBody" hidden>
+     <div class="stage">
+      <div class="pNav" id="pNav" hidden>
+        <button class="navb" id="pPrev" type="button" aria-label="Previous instruction">⬅</button>
+        <span id="pCount"></span>
+        <button class="navb" id="pNext" type="button" aria-label="Next instruction">➡</button>
+      </div>
+      <div class="pIcon" id="pIcon"></div>
+      <p class="pText" id="pText"></p>
+      <div class="ptag" id="pTag" hidden></div>
+      <div class="vbtns">
+        <button class="vbtn" id="pListen" type="button"><span>🔊</span><b id="lblListen"></b></button>
+        <button class="vbtn alt" id="pSlow" type="button"><span>🐢</span><b id="lblSlow"></b></button>
+        <button class="vbtn alt" id="pAll" type="button" hidden><span>📋</span><b id="lblAll"></b></button>
+      </div>
+     </div>
+      <div id="pWarn" class="warn" role="alert" hidden></div>
+
+      <div class="quiz">
+        <h3 id="qTitle"></h3>
+        <div class="qrow">
+          <p id="qText"></p>
+          <button class="vbtn small" id="qListen" type="button" aria-label="Read question aloud">🔊</button>
+        </div>
+        <div id="opts" class="opts"></div>
+        <p id="fb" class="fb" aria-live="polite"></p>
+      </div>
+      <p id="pDisc" class="small"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="disc">
+  ⚕️ This app explains doctor-provided instructions. It does not replace medical advice.
+</footer>
+
+<div id="burst" class="burst" aria-hidden="true"></div>
+<script src="qrcode.js"></script>   <!-- small MIT-licensed library that draws the QR code (works offline) -->
+<script src="script.js"></script>
+</body>
+</html>
