@@ -78,6 +78,7 @@ The QR stores only instruction ids, language and the (optional) medicine name. *
 | index.html | Page structure (4 screens) |
 | style.css | Hospital-style design, responsive, print layout |
 | qrcode.js | Small open-source (MIT) library by Kazuhiko Arase that draws the QR code; works offline |
+| poster.html | Printable A4 "Scan to Try MediBridge" poster; builds its own QR for the hosted link (open it from the hosted folder, then Print / Save as PDF) |
 | manifest.webmanifest, sw.js | Make the app installable and able to open offline |
 | icon-192.png, icon-512.png, apple-touch-icon.png | App icons (Android / iPhone home screen) |
 | script.js | Languages, instructions, translations, voice, quiz, staff/patient logic (commented) |

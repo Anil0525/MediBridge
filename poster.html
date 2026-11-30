@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediBridge – Scan to Try (Poster)</title>
+<style>
+/* Printable A4 poster. Open this file from the SAME hosted folder as index.html:
+   the QR code then points to index.html automatically. */
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans","Noto Sans Telugu","Nirmala UI",sans-serif;background:#e8eef0;color:#12324a;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ctl{max-width:210mm;margin:0 auto;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+.ctl input{flex:1;min-width:220px;padding:10px;border:1px solid #b9ced3;border-radius:8px;font:inherit;font-size:16px}
+.ctl button{padding:10px 16px;border:0;border-radius:8px;background:#0e9aa7;color:#fff;font:inherit;cursor:pointer}
+.ctl button.alt{background:#1d6fd8}
+#msg{flex-basis:100%;font-size:13px;color:#8a4b00}
+.sheet{width:210mm;height:297mm;margin:0 auto 20px;background:#fff;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+.band{background:linear-gradient(120deg,#0e9aa7,#1d6fd8);color:#fff;text-align:center;padding:9mm 8mm 8mm}
+.band .logo{display:inline-flex;align-items:center;justify-content:center;width:20mm;height:20mm;border-radius:50%;background:#fff;margin-bottom:2mm}
+.band h1{font-size:38pt;line-height:1.05;letter-spacing:.5pt}
+.band p{font-size:14pt;margin-top:1mm}
+.band .te{font-size:16pt;font-weight:700;margin-top:2mm}
+.main{flex:1;display:flex;flex-direction:column;align-items:center;padding:6mm 12mm 0;gap:3mm}
+.scan{font-size:28pt;font-weight:800;color:#0a7a85;text-align:center;line-height:1.1}
+.scan.te{font-size:22pt;color:#1d6fd8}
+.qrbox{width:84mm;height:84mm;padding:3mm;border:2mm solid #0e9aa7;border-radius:7mm;background:#fff;display:flex;align-items:center;justify-content:center}
+.qrbox svg{width:100%;height:100%;display:block}
+.qrbox .ph{font-size:12pt;color:#8a4b00;text-align:center}
+.link{font-size:11pt;color:#5a7285;word-break:break-all;text-align:center}
+.steps{width:100%;display:grid;gap:3mm;margin-top:2mm}
+.st{display:flex;align-items:center;gap:4mm;background:#eef9fa;border:1px solid #cfe6ea;border-radius:4mm;padding:3mm 4mm}
+.st .n{flex:0 0 10mm;height:10mm;border-radius:50%;background:#0e9aa7;color:#fff;font-weight:800;font-size:15pt;display:flex;align-items:center;justify-content:center}
+.st b{display:block;font-size:13.5pt;line-height:1.3}
+.st span{display:block;font-size:10.5pt;color:#5a7285;line-height:1.3}
+.tip{font-size:11.5pt;text-align:center;color:#12324a}
+.foot{background:#fff;border-top:.8mm solid #0e9aa7;padding:3mm 8mm;text-align:center;font-size:9.5pt;color:#5a7285;line-height:1.35}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .ctl{display:none}
+  .sheet{margin:0;box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<!-- controls (not printed) -->
+<div class="ctl">
+  <input id="url" type="url" placeholder="https://yourname.github.io/medibridge/index.html" aria-label="App link">
+  <button id="make" type="button">Make QR</button>
+  <button id="print" type="button" class="alt">🖨 Print / Save as PDF</button>
+  <div id="msg"></div>
+</div>
+
+<!-- the A4 poster -->
+<div class="sheet">
+  <div class="band">
+    <div class="logo">
+      <svg width="15mm" height="15mm" viewBox="0 0 48 48" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e9aa7"/><stop offset="1" stop-color="#1d6fd8"/></linearGradient></defs>
+        <circle cx="24" cy="24" r="22" fill="url(#g)"/><path d="M20 12h8v8h8v8h-8v8h-8v-8h-8v-8h8z" fill="#fff"/>
+      </svg>
+    </div>
+    <h1>MediBridge</h1>
+    <p>Understand Your Doctor. In Your Language.</p>
+    <p class="te">మీ డాక్టర్ చెప్పింది, మీ భాషలో</p>
+  </div>
+
+  <div class="main">
+    <div class="scan">Scan to Try MediBridge</div>
+    <div class="scan te">ప్రయత్నించడానికి స్కాన్ చేయండి</div>
+    <div class="qrbox" id="qr"><div class="ph">Make the QR code using the box above</div></div>
+    <div class="link" id="shown"></div>
+
+    <div class="steps">
+      <div class="st"><div class="n">1</div><div>
+        <b>QR స్కాన్ చేసి MediBridge ఓపెన్ చేయండి</b><span>Scan the QR with your phone camera to open MediBridge</span></div></div>
+      <div class="st"><div class="n">2</div><div>
+        <b>భాష ఎంచుకోండి → Hospital Staff Mode లో ఒక సూచన ఎంచుకోండి → Show to Patient నొక్కండి</b>
+        <span>Choose a language → pick an instruction in Hospital Staff Mode → tap Show to Patient</span></div></div>
+      <div class="st"><div class="n">3</div><div>
+        <b>పెద్ద అక్షరాలు చూడండి, 🔊 నొక్కి వినండి, ప్రశ్నకు జవాబు ఇవ్వండి</b>
+        <span>See the large text, tap 🔊 to listen, then answer the question</span></div></div>
+    </div>
+    <div class="tip">🔊 వాయిస్ కోసం ఫోన్ volume పెంచండి · Turn the volume up for voice</div>
+  </div>
+
+  <div class="foot">
+    ఇది ఒక ప్రోటోటైప్. నమూనా సూచనలు మాత్రమే. ఇది వైద్య సలహాకు బదులు కాదు.<br>
+    Prototype · sample instructions only · This app explains doctor-provided instructions. It does not replace medical advice.
+  </div>
+</div>
+
+<script src="qrcode.js"></script>
+<script>
+/* Builds the QR code for the app link. If this page is opened from the hosted folder,
+   the link is filled in automatically (index.html next to this file). */
+(function(){
+  function $(id){ return document.getElementById(id); }
+  var online = /^https?:$/.test(location.protocol) && !/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname);
+
+  function draw(){
+    var u = $("url").value.trim();
+    if (!/^https?:\/\/[^\s]+\.[^\s]+/i.test(u)){
+      $("msg").textContent = "Paste your hosted app link (starting with https://) and press Make QR.";
+      $("qr").innerHTML = '<div class="ph">Make the QR code using the box above</div>';
+      $("shown").textContent = "";
+      return;
+    }
+    try {
+      var q = qrcode(0, "M");               /* 0 = smallest size that fits */
+      q.addData(u); q.make();
+      $("qr").innerHTML = q.createSvgTag({scalable:true, cellSize:6, margin:0});
+      $("shown").textContent = u;
+      $("msg").textContent = /github\.io/i.test(u) || online ? "" : "Check: this link must open from any phone (not localhost or a file on your laptop).";
+    } catch(e){
+      $("msg").textContent = "That link is too long for a QR code. Use a shorter link.";
+    }
+  }
+
+  if (online){
+    try { $("url").value = new URL("index.html", location.href).href; } catch(e){}
+  } else {
+    $("msg").textContent = "This page is not opened from a hosted link, so paste your hosted app link below and press Make QR.";
+  }
+  $("make").onclick = draw;
+  $("url").addEventListener("keydown", function(e){ if (e.key === "Enter") draw(); });
+  $("print").onclick = function(){ window.print(); };
+  draw();
+})();
+</script>
+</body>
+</html>
