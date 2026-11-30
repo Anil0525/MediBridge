@@ -195,7 +195,9 @@ function loadFromHash(){
 
 /* ========== 8. HOSPITAL STAFF MODE ========== */
 function cardHTML(list, c){
-  var h = '<div class="cardHead"><b>MediBridge</b><span>Understand Your Doctor. In Your Language.</span></div>';
+  /* QR code sits right under the header so it is always visible and easy to scan */
+  var h = '<div class="cardHead"><b>MediBridge</b><span>Understand Your Doctor. In Your Language.</span></div>'
+        + qrHTML(list, c);
   list.forEach(function(e, k){
     var ins = getIns(e.id);
     h += '<div class="crow"><span class="cn">'+(k+1)+'</span><span class="ci">'+ins.icon+'</span><div>';
@@ -209,7 +211,6 @@ function cardHTML(list, c){
   });
   h += '<p class="cardNote" lang="'+c+'">'+UI[c].disc+'</p>';
   if (c !== "en") h += '<p class="cardNote">'+DISC_EN+'</p>';
-  h += qrHTML(list, c);
   return h + '<p class="cardNote">Sample demo card · No real patient information</p>';
 }
 
@@ -345,7 +346,22 @@ function celebrate(){
 }
 
 /* ========== 10. TEXT-TO-SPEECH (browser SpeechSynthesis, free) ========== */
-function stopSpeech(){ if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+var speechTimer = null;   /* pending delayed start (see startSpeech) */
+function stopSpeech(){
+  if (speechTimer){ clearTimeout(speechTimer); speechTimer = null; }
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+}
+
+/* start one or more utterances. iOS Safari can drop speech that starts right after cancel(),
+   so when something is already speaking we cancel first and start a moment later. */
+function startSpeech(utts){
+  var waiting = !!speechTimer;                    /* a previous tap is still waiting to start */
+  if (waiting){ clearTimeout(speechTimer); speechTimer = null; }
+  var busy = waiting || speechSynthesis.speaking || speechSynthesis.pending;
+  if (busy) speechSynthesis.cancel();
+  function run(){ speechTimer = null; utts.forEach(function(u){ speechSynthesis.speak(u); }); }
+  if (busy) speechTimer = setTimeout(run, 120); else run();
+}
 
 /* find a voice for the language; Android sometimes writes "te_IN" instead of "te-IN" */
 function findVoice(c){
@@ -361,27 +377,25 @@ function findVoice(c){
 
 function speak(text, c, rate){
   if (!("speechSynthesis" in window)){ updateWarn(); return; }
-  stopSpeech();
   var u = new SpeechSynthesisUtterance(text);
   u.lang = getLang(c).v;
   var v = findVoice(c);
   if (v) u.voice = v;
   u.rate = rate || 0.9;
-  speechSynthesis.speak(u);
+  startSpeech([u]);
 }
 
 /* read all instructions one after another */
 function speakAll(){
   if (!("speechSynthesis" in window)){ updateWarn(); return; }
-  stopSpeech();
   var v = findVoice(S.lang);
-  S.shown.forEach(function(e){
+  startSpeech(S.shown.map(function(e){
     var u = new SpeechSynthesisUtterance(getIns(e.id).t[S.lang]);
     u.lang = getLang(S.lang).v;
     if (v) u.voice = v;
     u.rate = 0.9;
-    speechSynthesis.speak(u);
-  });
+    return u;
+  }));
 }
 
 /* show a clear message when the device has no voice for the chosen language */
@@ -392,7 +406,13 @@ function updateWarn(){
   w.hidden = !missing;
   if (missing){ w.textContent = UI[S.lang].novoice; w.lang = S.lang; }
 }
-if ("speechSynthesis" in window){ speechSynthesis.onvoiceschanged = updateWarn; }
+if ("speechSynthesis" in window){
+  speechSynthesis.onvoiceschanged = updateWarn;
+  /* iPhone/Safari may not fire "voiceschanged": ask for voices again a little later and refresh the warning */
+  speechSynthesis.getVoices();
+  setTimeout(updateWarn, 600);
+  setTimeout(updateWarn, 1800);
+}
 
 /* ========== 11. BUTTON EVENTS (event delegation keeps the code short) ========== */
 $("langGrid").addEventListener("click", function(e){
@@ -474,3 +494,10 @@ go(fromQR ? "sPatient" : "sLang");
 window.addEventListener("hashchange", function(){
   if (loadFromHash()){ setLang(S.lang); renderLangGrid(); go("sPatient"); }
 });
+
+/* ========== 13. INSTALLABLE APP + OFFLINE (works on iPhone, Android, laptop when opened from https) ========== */
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js").catch(function(){ /* not fatal: app still works online */ });
+  });
+}

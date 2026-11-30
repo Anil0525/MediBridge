@@ -25,6 +25,16 @@ Branch `main` / root → open the `https://<username>.github.io/<repo>/` link on
 On a local file / localhost the card shows a note instead of a QR code.
 The QR stores only instruction ids, language and the (optional) medicine name. **Do not type patient names.**
 
+### Works on iPhone / iPad, Android and laptops
+- **Install as an app (opened from the https link):**
+  iPhone/iPad → open in **Safari** → Share button → **Add to Home Screen**.
+  Android → Chrome → ⋮ menu → **Install app / Add to Home screen**.
+- **Offline:** after the first visit the app opens even without internet (service worker). Updates appear when online.
+- **Voice on iPhone/iPad:** Settings → Accessibility → Spoken Content → Voices → download **Telugu / Hindi / Tamil / Kannada**.
+  Turn **Silent mode off** and raise the volume. Tap the 🔊 button once (iOS only speaks after a tap).
+- **Voice on Android:** Settings → Text-to-speech → Google → install the language voice data.
+- Layout handles the iPhone notch/home bar; input boxes use 16px text so iPhone does not zoom in.
+
 ## 4. How to use
 1. Choose a language.
 2. **Hospital Staff Mode** → tap instructions to add them → choose the patient's language →
@@ -52,6 +62,7 @@ The QR stores only instruction ids, language and the (optional) medicine name. *
 - This is a **prototype**: instructions and translations are predefined (8 samples), not live AI translation.
 - Translations should be checked by native speakers / a doctor before any real use.
 - QR needs the app hosted online and the patient's phone needs internet to open the link.
+- Voice depends on the voices installed on the device; always test on the actual iPhone/iPad/Android before the exhibition.
 - Voice needs a Telugu/Hindi/Tamil/Kannada voice installed on the device (Android: Settings → Text-to-speech).
 
 ## 8. Future scope
@@ -67,6 +78,8 @@ The QR stores only instruction ids, language and the (optional) medicine name. *
 | index.html | Page structure (4 screens) |
 | style.css | Hospital-style design, responsive, print layout |
 | qrcode.js | Small open-source (MIT) library by Kazuhiko Arase that draws the QR code; works offline |
+| manifest.webmanifest, sw.js | Make the app installable and able to open offline |
+| icon-192.png, icon-512.png, apple-touch-icon.png | App icons (Android / iPhone home screen) |
 | script.js | Languages, instructions, translations, voice, quiz, staff/patient logic (commented) |
 
 ## 10. Viva – quick answers
